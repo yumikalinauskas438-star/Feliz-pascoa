@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Feliz Páscoa! Uma experiência digital interativa, elegante e acolhedora dedicada a toda a família." />
+  <title>Feliz Páscoa! — Celebração, Amor e Renovação</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALETA DE CORES (MODO CLARO & MODO ESCURO)
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-primary: #FDFBF7;
+      --bg-secondary: #F7EFE5;
+      --bg-elevated: rgba(255, 253, 249, 0.85);
+      --bg-card-solid: #FFFDF9;
+      --bg-glass: rgba(253, 251, 247, 0.78);
+      --bg-input: #FFFFFF;
+
+      --pastel-rose: #F4C2C2;
+      --pastel-lilac: #DCD0FF;
+      --pastel-baby-blue: #CAE9F5;
+      --pastel-mint: #C7E9D6;
+      --pastel-champagne: #F7EFE5;
+
+      --text-primary: #2B2320;
+      --text-secondary: #534741;
+      --text-muted: #7C6E66;
+
+      --accent-gold: #C9A24B;
+      --accent-gold-light: #DFC076;
+      --accent-gold-dark: #A6802E;
+      --accent-text-on-gold: #FFFDF9;
+
+      --border-subtle: rgba(201, 162, 75, 0.28);
+      --border-strong: rgba(201, 162, 75, 0.65);
+      --shadow-soft: 0 20px 48px -14px rgba(133, 102, 66, 0.14), 0 0 24px rgba(201, 162, 75, 0.08);
+      --glow-gold: 0 0 25px rgba(201, 162, 75, 0.25);
+
+      --hero-bg: radial-gradient(circle at 18% 20%, rgba(244, 194, 194, 0.36) 0%, transparent 45%),
+                 radial-gradient(circle at 82% 25%, rgba(220, 208, 255, 0.42) 0%, transparent 48%),
+                 radial-gradient(circle at 50% 85%, rgba(199, 233, 214, 0.35) 0%, transparent 50%),
+                 linear-gradient(180deg, #FDFBF7 0%, #F7EFE5 100%);
+      --card-back-bg: linear-gradient(145deg, #FFFDF9 0%, #F7EFE5 55%, rgba(220, 208, 255, 0.32) 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0B1021;
+      --bg-secondary: #1A1333;
+      --bg-elevated: rgba(22, 19, 46, 0.78);
+      --bg-card-solid: #151230;
+      --bg-glass: rgba(15, 19, 40, 0.74);
+      --bg-input: rgba(11, 16, 33, 0.75);
+
+      --pastel-rose: #5A3548;
+      --pastel-lilac: #392B63;
+      --pastel-baby-blue: #22435C;
+      --pastel-mint: #21493E;
+      --pastel-champagne: #2A2338;
+
+      --text-primary: #FAF6EE;
+      --text-secondary: #DCD4C8;
+      --text-muted: #A49B92;
+
+      --accent-gold: #E5C158;
+      --accent-gold-light: #F7E29C;
+      --accent-gold-dark: #BA9432;
+      --accent-text-on-gold: #0B1021;
+
+      --border-subtle: rgba(229, 193, 88, 0.24);
+      --border-strong: rgba(229, 193, 88, 0.62);
+      --shadow-soft: 0 24px 54px -14px rgba(0, 0, 0, 0.75), 0 0 28px rgba(229, 193, 88, 0.1);
+      --glow-gold: 0 0 28px rgba(229, 193, 88, 0.32);
+
+      --hero-bg: radial-gradient(circle at 20% 22%, rgba(90, 53, 72, 0.32) 0%, transparent 45%),
+                 radial-gradient(circle at 80% 25%, rgba(57, 43, 99, 0.48) 0%, transparent 50%),
+                 radial-gradient(circle at 50% 85%, rgba(229, 193, 88, 0.12) 0%, transparent 50%),
+                 linear-gradient(180deg, #0B1021 0%, #1A1333 100%);
+      --card-back-bg: linear-gradient(145deg, #1A1333 0%, #0F152B 100%);
+    }
+
+    /* ==========================================================================
+       2. ESTILOS BASE E TRANSIÇÕES SUAVES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #easter-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.35s ease;
+    }
+
+    .easter-card {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.45s ease;
+    }
+
+    .easter-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-soft), var(--glow-gold);
+    }
+
+    /* Gradiente Dourado Cintilante */
+    .gold-gradient-text {
+      background: linear-gradient(120deg, var(--accent-gold-dark) 0%, var(--accent-gold) 45%, var(--accent-gold-light) 70%, var(--accent-gold) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldFlow 6s linear infinite;
+    }
+
+    @keyframes goldFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Botões Elegantes */
+    .btn-primary-gold {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+      color: var(--accent-text-on-gold);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px -6px rgba(201, 162, 75, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px -6px rgba(201, 162, 75, 0.62);
+    }
+
+    .btn-primary-gold:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-soft-outline {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      transition: all 0.25s ease;
+    }
+
+    .btn-soft-outline:hover:not(:disabled) {
+      background: rgba(201, 162, 75, 0.14);
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft-outline.is-active,
+    .btn-soft-outline[aria-pressed="true"] {
+      background: var(--accent-gold);
+      color: var(--accent-text-on-gold);
+      border-color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ==========================================================================
+       3. ANIMAÇÕES DO COELHINHO, FLORES E OVINHOS INTERATIVOS
+       ========================================================================== */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes earWiggleLeft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(3deg); }
+    }
+
+    @keyframes earWiggleRight {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(6deg); }
+      70% { transform: rotate(-3deg); }
+    }
+
+    @keyframes bloomPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(4deg); }
+    }
+
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-9deg); }
+      40% { transform: rotate(9deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    .animate-float-slow {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    .bunny-ear-left {
+      transform-origin: 85px 95px;
+      animation: earWiggleLeft 4.5s ease-in-out infinite;
+    }
+
+    .bunny-ear-right {
+      transform-origin: 115px 95px;
+      animation: earWiggleRight 4.8s ease-in-out infinite;
+    }
+
+    .flower-bloom {
+      transform-origin: center;
+      animation: bloomPulse 6s ease-in-out infinite;
+    }
+
+    .hidden-egg-btn {
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .hidden-egg-btn:hover {
+      animation: eggWobble 0.8s ease-in-out;
+      filter: drop-shadow(0 0 10px rgba(201, 162, 75, 0.65));
+    }
+
+    .hidden-egg-btn.found {
+      opacity: 0.55;
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       4. FLASHCARDS 3D INTERATIVOS (FLIP CARDS)
+       ========================================================================== */
+    .flip-card-shell {
+      perspective: 1300px;
+      height: 345px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.78s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card-shell.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+
+    .flip-card-front {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flip-card-shell:hover .flip-card-front {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-soft), var(--glow-gold);
+    }
+
+    .flip-card-back {
+      background: var(--card-back-bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-soft), var(--glow-gold);
+      transform: rotateY(180deg);
+    }
+
+    /* Destaque visual durante Leitura por Voz */
+    .tts-active-card {
+      outline: 2px solid var(--accent-gold) !important;
+      box-shadow: 0 0 0 6px rgba(201, 162, 75, 0.24), var(--shadow-soft) !important;
+      transform: scale(1.015);
+    }
+
+    /* Animação de entrada suave ao rolar */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .floral-divider::before,
+    .floral-divider::after {
+      content: "";
+      height: 1px;
+      width: 4.5rem;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    /* Garantia para VLibras não sobrepor controles */
+    [vw].enabled {
+      z-index: 9990 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30">
+
+  <!-- Canvas de Partículas Brilhantes, Borboletas, Pétalas e Corações Flutuando -->
+  <canvas id="easter-canvas" aria-hidden="true"></canvas>
+
+  <!-- Container de Notificações Toast (Acessível, sem alert/confirm) -->
+  <div id="toast-region" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- ========================================================================
+       CABEÇALHO DE NAVEGAÇÃO REFINADO
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-[var(--border-subtle)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Marca / Brasão de Páscoa -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] rounded-2xl p-1">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-secondary)] shadow-inner group-hover:scale-105 transition-transform">
+          <!-- Ícone Ovo Dourado Minimalista -->
+          <svg class="w-6 h-6 text-[var(--accent-gold)]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3C10.5 3 6 11.2 6 18.8C6 24.8 10.4 29 16 29C21.6 29 26 24.8 26 18.8C26 11.2 21.5 3 16 3Z" stroke="currentColor" stroke-width="1.8" />
+            <path d="M7.2 16.5C10.2 18.5 13 14.5 16 16.5C19 18.5 21.8 14.5 24.8 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="16" cy="11" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="22.5" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold tracking-wide block leading-none text-[var(--text-primary)]">
+            Feliz <span class="text-[var(--accent-gold)]">Páscoa</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)] hidden sm:block mt-0.5">
+            Amor, Esperança & União
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]">
+        <a href="#flashcards" class="hover:text-[var(--accent-gold)] transition-colors py-2">Cartões 3D</a>
+        <a href="#mensagens-especiais" class="hover:text-[var(--accent-gold)] transition-colors py-2">Mensagens</a>
+        <a href="#galeria-pascoa" class="hover:text-[var(--accent-gold)] transition-colors py-2">Galeria</a>
+        <a href="#mural-pascoa" class="hover:text-[var(--accent-gold)] transition-colors py-2">Sua Mensagem</a>
+      </nav>
+
+      <!-- Controles de Experiência: Caça aos Ovos, Animações e Tema -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Contador da Mini Caça aos Ovinhos -->
+        <div
+          id="egg-hunt-badge"
+          title="Clique nos ovinhos decorados escondidos pelas seções para descobrir surpresas!"
+          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-xs font-medium text-[var(--text-secondary)]"
+        >
+          <span aria-hidden="true">🥚</span>
+          <span>Ovinhos: <strong id="eggs-found-count" class="text-[var(--accent-gold)]">0</strong>/4</span>
+        </div>
+
+        <!-- Botão Pausar/Ativar Animações -->
+        <button
+          id="toggle-motion-btn"
+          type="button"
+          aria-pressed="true"
+          title="Ativar ou pausar partículas, borboletas e corações flutuantes"
+          class="btn-soft-outline px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5"
+        >
+          <span aria-hidden="true">🦋</span>
+          <span class="hidden md:inline" id="motion-label">Animações</span>
+        </button>
+
+        <!-- Botão Alternar Modo Claro / Modo Escuro -->
+        <button
+          id="theme-switch-btn"
+          type="button"
+          aria-label="Alternar entre modo claro pastel e modo escuro noturno"
+          class="btn-soft-outline px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 font-medium"
+        >
+          <svg id="theme-icon-moon" class="w-4 h-4 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="theme-icon-sun" class="w-4 h-4 text-[var(--accent-gold)] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <span id="theme-btn-text">Modo Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ======================================================================
+         SEÇÃO 1: TELA INICIAL CINEMATOGRÁFICA
+         ====================================================================== -->
+    <section id="inicio" class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden" style="background: var(--hero-bg);">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Coluna de Texto Cinematográfico -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal-item">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs uppercase tracking-[0.22em] text-[var(--accent-gold)] font-semibold mb-6 shadow-sm">
+            <span aria-hidden="true">🌸</span>
+            <span>Renovação • Esperança • Amor em Família</span>
+            <span aria-hidden="true">🌸</span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+            <span class="gold-gradient-text">Feliz Páscoa!</span>
+            <span class="block text-2xl sm:text-3xl lg:text-4xl font-serif font-normal italic text-[var(--text-primary)] mt-3">
+              Um tempo de luz, doçura e recomeços abençoados
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Que esta Páscoa floresça dentro do nosso lar com abraços sinceros, gratidão pela vida e a certeza de que o amor que compartilhamos transforma cada dia em um milagre.
+          </p>
+
+          <!-- Botões de Ação Principais -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <button id="start-experience-btn" type="button" class="btn-primary-gold px-7 py-4 rounded-2xl text-sm sm:text-base flex items-center gap-2.5">
+              <span aria-hidden="true">✨</span>
+              <span>Iniciar a Experiência</span>
+            </button>
+
+            <button id="ambient-chime-btn" type="button" aria-pressed="false" class="btn-soft-outline px-5 py-4 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+              <span id="chime-icon" aria-hidden="true">🎵</span>
+              <span id="chime-label">Melodia Suave</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna da Ilustração Cinematográfica Animada (Coelhinho, Flores e Ovos Dourados) -->
+        <div class="lg:col-span-5 flex justify-center relative reveal-item">
+          <div class="relative w-full max-w-[400px] aspect-square flex items-center justify-center">
+            <!-- Halo Luminoso Pastel -->
+            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[var(--pastel-rose)] via-[var(--pastel-lilac)] to-[var(--pastel-mint)] opacity-45 blur-2xl"></div>
+
+            <!-- Ilustração SVG Sofisticada e Animada -->
+            <svg viewBox="0 0 320 320" class="w-full h-full relative z-10 animate-float-slow drop-shadow-xl" role="img" aria-label="Ilustração elegante de um coelhinho cercado por flores de primavera e ovos de Páscoa decorados com dourado">
+              <defs>
+                <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#DFC076" />
+                  <stop offset="50%" stop-color="#C9A24B" />
+                  <stop offset="100%" stop-color="#9A7424" />
+                </linearGradient>
+                <linearGradient id="bunnyFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFDF9" />
+                  <stop offset="100%" stop-color="#F2E7DA" />
+                </linearGradient>
+                <linearGradient id="eggLilac" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#DCD0FF" />
+                  <stop offset="100%" stop-color="#B9A4F4" />
+                </linearGradient>
+                <linearGradient id="eggMint" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C7E9D6" />
+                  <stop offset="100%" stop-color="#94CEB0" />
+                </linearGradient>
+                <linearGradient id="eggRose" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F4C2C2" />
+                  <stop offset="100%" stop-color="#E29B9B" />
+                </linearGradient>
+              </defs>
+
+              <!-- Guirlanda Dourada Circular -->
+              <circle cx="160" cy="168" r="118" fill="none" stroke="url(#goldLeaf)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.75" />
+              <circle cx="160" cy="168" r="110" fill="none" stroke="url(#goldLeaf)" stroke-width="0.9" opacity="0.5" />
+
+              <!-- Folhagens Verde-Menta -->
+              <g fill="#A8D8BE" opacity="0.85">
+                <ellipse cx="75" cy="225" rx="22" ry="9" transform="rotate(-35 75 225)" />
+                <ellipse cx="245" cy="225" rx="22" ry="9" transform="rotate(35 245 225)" />
+                <ellipse cx="95" cy="248" rx="18" ry="8" transform="rotate(-15 95 248)" />
+                <ellipse cx="225" cy="248" rx="18" ry="8" transform="rotate(15 225 248)" />
+              </g>
+
+              <!-- Coelhinho Elegante Central -->
+              <g>
+                <!-- Orelha Esquerda Animada -->
+                <g class="bunny-ear-left">
+                  <ellipse cx="136" cy="84" rx="16" ry="48" transform="rotate(-12 136 84)" fill="url(#bunnyFur)" stroke="url(#goldLeaf)" stroke-width="1.4" />
+                  <ellipse cx="136" cy="86" rx="8" ry="34" transform="rotate(-12 136 86)" fill="#F4C2C2" opacity="0.7" />
+                </g>
+
+                <!-- Orelha Direita Animada -->
+                <g class="bunny-ear-right">
+                  <ellipse cx="184" cy="84" rx="16" ry="48" transform="rotate(12 184 84)" fill="url(#bunnyFur)" stroke="url(#goldLeaf)" stroke-width="1.4" />
+                  <ellipse cx="184" cy="86" rx="8" ry="34" transform="rotate(12 184 86)" fill="#F4C2C2" opacity="0.7" />
+                </g>
+
+                <!-- Corpo Suave -->
+                <ellipse cx="160" cy="208" rx="46" ry="52" fill="url(#bunnyFur)" stroke="url(#goldLeaf)" stroke-width="1.4" />
+                <!-- Laço Dourado no Pescoço -->
+                <path d="M142 174 L160 182 L142 190 Z" fill="url(#goldLeaf)" />
+                <path d="M178 174 L160 182 L178 190 Z" fill="url(#goldLeaf)" />
+                <circle cx="160" cy="182" r="4.5" fill="#DFC076" />
+
+                <!-- Cabeça -->
+                <circle cx="160" cy="142" r="38" fill="url(#bunnyFur)" stroke="url(#goldLeaf)" stroke-width="1.4" />
+
+                <!-- Olhos Expressivos e Gentis -->
+                <circle cx="147" cy="138" r="3.8" fill="#3B2F2F" />
+                <circle cx="148.2" cy="136.8" r="1.2" fill="#FFFFFF" />
+                <circle cx="173" cy="138" r="3.8" fill="#3B2F2F" />
+                <circle cx="174.2" cy="136.8" r="1.2" fill="#FFFFFF" />
+
+                <!-- Bochechas Rosadas -->
+                <ellipse cx="138" cy="147" rx="6" ry="3.5" fill="#F4C2C2" opacity="0.75" />
+                <ellipse cx="182" cy="147" rx="6" ry="3.5" fill="#F4C2C2" opacity="0.75" />
+
+                <!-- Nariz e Sorriso Delicado -->
+                <path d="M156 146 Q160 150 164 146 Q160 143 156 146 Z" fill="#E29B9B" />
+                <path d="M160 149 L160 154 M153 153 Q156.5 157 160 154 Q163.5 157 167 153" fill="none" stroke="#6B5852" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Ovos Decorados à Frente -->
+              <!-- Ovo Lilás (Esquerda) -->
+              <g transform="translate(96, 212) rotate(-14)">
+                <ellipse cx="22" cy="28" rx="20" ry="26" fill="url(#eggLilac)" stroke="url(#goldLeaf)" stroke-width="1.5" />
+                <path d="M4 26 Q13 20 22 26 T40 26" fill="none" stroke="url(#goldLeaf)" stroke-width="1.6" />
+                <circle cx="22" cy="16" r="2.2" fill="url(#goldLeaf)" />
+              </g>
+
+              <!-- Ovo Verde-Menta (Direita) -->
+              <g transform="translate(182, 210) rotate(14)">
+                <ellipse cx="22" cy="28" rx="20" ry="26" fill="url(#eggMint)" stroke="url(#goldLeaf)" stroke-width="1.5" />
+                <line x1="3" y1="24" x2="41" y2="24" stroke="url(#goldLeaf)" stroke-width="1.5" />
+                <line x1="4" y1="32" x2="40" y2="32" stroke="url(#goldLeaf)" stroke-width="1.5" />
+              </g>
+
+              <!-- Ovo Central Rosa Pastel -->
+              <g transform="translate(138, 222)">
+                <ellipse cx="22" cy="26" rx="19" ry="24" fill="url(#eggRose)" stroke="url(#goldLeaf)" stroke-width="1.6" />
+                <path d="M12 26 L22 16 L32 26 L22 36 Z" fill="none" stroke="url(#goldLeaf)" stroke-width="1.5" />
+              </g>
+
+              <!-- Flores Decorativas nos Cantos -->
+              <g class="flower-bloom" transform="translate(76, 172)">
+                <circle cx="0" cy="-7" r="5" fill="#F4C2C2" />
+                <circle cx="7" cy="0" r="5" fill="#F4C2C2" />
+                <circle cx="0" cy="7" r="5" fill="#F4C2C2" />
+                <circle cx="-7" cy="0" r="5" fill="#F4C2C2" />
+                <circle cx="0" cy="0" r="3.5" fill="#C9A24B" />
+              </g>
+
+              <g class="flower-bloom" transform="translate(244, 168)">
+                <circle cx="0" cy="-7" r="5" fill="#DCD0FF" />
+                <circle cx="7" cy="0" r="5" fill="#DCD0FF" />
+                <circle cx="0" cy="7" r="5" fill="#DCD0FF" />
+                <circle cx="-7" cy="0" r="5" fill="#DCD0FF" />
+                <circle cx="0" cy="0" r="3.5" fill="#C9A24B" />
+              </g>
+            </svg>
+
+            <!-- Ovinho Escondido #1 (Interativo) -->
+            <button
+              type="button"
+              data-egg-id="1"
+              data-egg-secret="Surpresa 1/4: Que a doçura desta Páscoa adoce cada sonho da nossa família!"
+              aria-label="Ovinho de Páscoa escondido número 1"
+              class="hidden-egg-btn absolute bottom-3 right-6 z-20 p-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-strong)] shadow-md"
+              title="Você encontrou um ovinho escondido! Clique para abrir"
+            >
+              🥚
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 2: SISTEMA DE LEITURA DOS TEXTOS POR VOZ (TEXT-TO-SPEECH pt-BR)
+         ====================================================================== -->
+    <section aria-labelledby="voice-panel-title" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 mb-16 relative z-20 reveal-item">
+      <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-[var(--border-strong)]">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <div class="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[var(--accent-gold)] font-semibold mb-1">
+              <span aria-hidden="true">🔊</span>
+              <span>Narração Acessível em Português Brasileiro (pt-BR)</span>
+            </div>
+            <h2 id="voice-panel-title" class="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+              Ouça as Mensagens de Páscoa
+            </h2>
+            <p id="tts-feedback" class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+              Selecione voz feminina ou masculina e clique em “Ler Todos os Textos”.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Seleção de Voz Feminina / Masculina -->
+            <div role="group" aria-label="Escolha o tipo de voz" class="inline-flex rounded-2xl p-1 bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+              <button
+                id="btn-voice-female"
+                type="button"
+                aria-pressed="true"
+                class="btn-soft-outline is-active px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 border-0"
+              >
+                <span aria-hidden="true">👩</span>
+                <span>Voz Feminina</span>
+              </button>
+              <button
+                id="btn-voice-male"
+                type="button"
+                aria-pressed="false"
+                class="btn-soft-outline px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 border-0"
+              >
+                <span aria-hidden="true">👨</span>
+                <span>Voz Masculina</span>
+              </button>
+            </div>
+
+            <!-- Controles de Reprodução -->
+            <button id="btn-tts-read-all" type="button" class="btn-primary-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <span aria-hidden="true">▶</span>
+              <span>Ler Todos os Textos</span>
+            </button>
+
+            <button id="btn-tts-pause" type="button" disabled class="btn-soft-outline px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <span aria-hidden="true">⏸</span>
+              <span>Pausar</span>
+            </button>
+
+            <button id="btn-tts-resume" type="button" disabled class="btn-soft-outline px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <span aria-hidden="true">⏯</span>
+              <span>Continuar</span>
+            </button>
+
+            <button id="btn-tts-stop" type="button" disabled class="btn-soft-outline px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <span aria-hidden="true">⏹</span>
+              <span>Interromper</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 3: FLASHCARDS INTERATIVOS DE PÁSCOA (FLIP CARDS PERSONALIZÁVEIS)
+         ====================================================================== -->
+    <section id="flashcards" aria-labelledby="flashcards-title" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-item">
+        <span class="text-xs uppercase tracking-[0.24em] text-[var(--accent-gold)] font-semibold">
+          Cartões Especiais Interativos
+        </span>
+        <h2 id="flashcards-title" class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">
+          Sentimentos que Florescem na Páscoa
+        </h2>
+        <div class="floral-divider mb-4" aria-hidden="true">
+          <span class="text-[var(--accent-gold)]">✿</span>
+        </div>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          Toque ou passe o cursor sobre cada cartão para virá-lo e descobrir uma mensagem dedicada à nossa família. Você também pode personalizar os textos de cada cartão.
+        </p>
+      </div>
+
+      <!-- Grade Responsiva dos 7 Flashcards -->
+      <div id="easter-flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Preenchido via JavaScript -->
+      </div>
+
+      <!-- Ovinho Escondido #2 -->
+      <div class="flex justify-end mt-6">
+        <button
+          type="button"
+          data-egg-id="2"
+          data-egg-secret="Surpresa 2/4: Assim como a primavera renova as flores, a Páscoa renova a esperança em nossos corações!"
+          aria-label="Ovinho de Páscoa escondido número 2"
+          class="hidden-egg-btn p-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm"
+          title="Ovinho escondido! Clique para revelar"
+        >
+          🥚
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 4: MENSAGENS ESPECIAIS DE PÁSCOA POR DESTINATÁRIO
+         ====================================================================== -->
+    <section id="mensagens-especiais" aria-labelledby="special-messages-title" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal-item">
+        <span class="text-xs uppercase tracking-[0.24em] text-[var(--accent-gold)] font-semibold">
+          Palavras com Afeto
+        </span>
+        <h2 id="special-messages-title" class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">
+          Mensagens Especiais para Quem Amamos
+        </h2>
+        <div class="floral-divider mb-4" aria-hidden="true">
+          <span class="text-[var(--accent-gold)]">✦</span>
+        </div>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          Homenagens escritas com ternura para celebrar cada laço que torna nossa vida mais rica e significativa.
+        </p>
+      </div>
+
+      <!-- Filtros por Destinatário -->
+      <div role="tablist" aria-label="Filtrar mensagens por destinatário" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 reveal-item">
+        <button type="button" role="tab" aria-selected="true" data-filter="todos" class="recipient-filter-btn btn-soft-outline is-active px-4 py-2 rounded-full text-xs sm:text-sm">
+          Todos (7)
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Família" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Família
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Pais" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Pais
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Mães" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Mães
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Avós" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Avós
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Irmãos" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Irmãos
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Amigos" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Amigos
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Pessoas Especiais" class="recipient-filter-btn btn-soft-outline px-4 py-2 rounded-full text-xs sm:text-sm">
+          Pessoas Especiais
+        </button>
+      </div>
+
+      <!-- Cards das Mensagens Especiais -->
+      <div id="special-messages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 5: GALERIA ESPECIAL DE PÁSCOA (ILUSTRAÇÕES CURADAS + LIGHTBOX)
+         ====================================================================== -->
+    <section id="galeria-pascoa" aria-labelledby="gallery-title" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-item">
+        <span class="text-xs uppercase tracking-[0.24em] text-[var(--accent-gold)] font-semibold">
+          Arte & Simbolismo
+        </span>
+        <h2 id="gallery-title" class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">
+          Galeria Encantada de Páscoa
+        </h2>
+        <div class="floral-divider mb-4" aria-hidden="true">
+          <span class="text-[var(--accent-gold)]">❀</span>
+        </div>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          Ilustrações exclusivas inspiradas na delicadeza dos ovos artesanais, flores da estação, chocolates finos e momentos em família. Clique em qualquer obra para ampliar.
+        </p>
+      </div>
+
+      <div id="easter-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Renderizado via JavaScript com SVGs artísticos de alta qualidade -->
+      </div>
+
+      <!-- Ovinho Escondido #3 -->
+      <div class="flex justify-start mt-6">
+        <button
+          type="button"
+          data-egg-id="3"
+          data-egg-secret="Surpresa 3/4: O maior chocolate da vida é compartilhar risadas ao redor da mesa com quem amamos!"
+          aria-label="Ovinho de Páscoa escondido número 3"
+          class="hidden-egg-btn p-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm"
+          title="Ovinho escondido! Clique para revelar"
+        >
+          🥚
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 6: "MINHA MENSAGEM DE PÁSCOA PARA VOCÊ" (MURAL PERSISTENTE)
+         ====================================================================== -->
+    <section id="mural-pascoa" aria-labelledby="guestbook-title" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 relative">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-item">
+        <span class="text-xs uppercase tracking-[0.24em] text-[var(--accent-gold)] font-semibold">
+          Álbum de Carinho da Família
+        </span>
+        <h2 id="guestbook-title" class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">
+          Minha mensagem de Páscoa para você
+        </h2>
+        <div class="floral-divider mb-4" aria-hidden="true">
+          <span class="text-[var(--accent-gold)]">✒</span>
+        </div>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          Deixe sua dedicatória para a família, pais, avós, irmãos ou amigos. Suas palavras permanecem salvas neste dispositivo e podem ser editadas ou compartilhadas a qualquer momento.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulário de Criação / Edição -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 reveal-item">
+          <div class="flex items-center justify-between mb-2">
+            <h3 id="guestbook-form-title" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+              Escrever Mensagem
+            </h3>
+            <!-- Ovinho Escondido #4 -->
+            <button
+              type="button"
+              data-egg-id="4"
+              data-egg-secret="Surpresa 4/4: Parabéns! Você encontrou todos os 4 ovinhos escondidos! Feliz Páscoa repleta de bênçãos!"
+              aria-label="Ovinho de Páscoa escondido número 4"
+              class="hidden-egg-btn p-1.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs"
+              title="Ovinho escondido! Clique para revelar"
+            >
+              🥚
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] mb-6">
+            Compartilhe votos de amor, renovação e gratidão.
+          </p>
+
+          <form id="easter-guestbook-form" class="space-y-4" novalidate>
+            <input type="hidden" id="edit-msg-id" value="" />
+
+            <div>
+              <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
+                Seu Nome *
+              </label>
+              <input
+                type="text"
+                id="sender-name"
+                maxlength="60"
+                required
+                placeholder="Ex.: Clara, Tia Beatriz, Lucas..."
+                class="w-full px-4 py-3 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="recipient-label" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
+                Para quem é esta mensagem? (Opcional)
+              </label>
+              <input
+                type="text"
+                id="recipient-label"
+                maxlength="60"
+                placeholder="Ex.: Para toda a família, Para meus pais..."
+                class="w-full px-4 py-3 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)] transition-colors"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="easter-msg-body" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                  Sua Mensagem de Páscoa *
+                </label>
+                <span id="msg-char-count" class="text-xs text-[var(--text-muted)]">0 / 500</span>
+              </div>
+              <textarea
+                id="easter-msg-body"
+                rows="4"
+                maxlength="500"
+                required
+                placeholder="Escreva aqui seus desejos de Feliz Páscoa..."
+                class="w-full px-4 py-3 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-gold)] transition-colors resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="btn-primary-gold flex-1 px-5 py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                <span aria-hidden="true">🐰</span>
+                <span id="guestbook-submit-text">Publicar Mensagem</span>
+              </button>
+
+              <button type="button" id="guestbook-cancel-edit" class="hidden btn-soft-outline px-4 py-3.5 rounded-xl text-sm">
+                Cancelar
+              </button>
+            </div>
+          </form>
+
+          <!-- Exportação / Importação para Compartilhar entre Familiares -->
+          <div class="mt-7 pt-5 border-t border-[var(--border-subtle)]">
+            <p class="text-xs text-[var(--text-muted)] mb-3">
+              As mensagens ficam salvas automaticamente neste navegador. Você também pode exportar ou importar o arquivo para compartilhar com outros familiares:
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-export-json" class="btn-soft-outline px-3 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                <span aria-hidden="true">⬇</span>
+                <span>Exportar Mural</span>
+              </button>
+              <label class="btn-soft-outline px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer">
+                <span aria-hidden="true">⬆</span>
+                <span>Importar Mural</span>
+                <input type="file" id="input-import-json" accept="application/json" class="sr-only" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartões de Mensagens Publicadas -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-display text-xl sm:text-2xl font-bold">
+              Mensagens Publicadas (<span id="published-count" class="text-[var(--accent-gold)]">0</span>)
+            </h3>
+            <span class="text-xs text-[var(--text-muted)]">Mais recentes primeiro</span>
+          </div>
+
+          <div id="published-messages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Cartões renderizados via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: PERSONALIZAR FLASHCARD 3D
+       ======================================================================== -->
+  <div
+    id="flashcard-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="flashcard-modal-heading"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+  >
+    <div class="glass-panel bg-[var(--bg-card-solid)] rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[var(--border-strong)]">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="flashcard-modal-heading" class="font-display text-2xl font-bold text-[var(--accent-gold)]">
+          Personalizar Cartão de Páscoa
+        </h3>
+        <button type="button" id="close-fc-modal" aria-label="Fechar modal" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 rounded-xl">
+          ✕
+        </button>
+      </div>
+
+      <form id="flashcard-edit-form" class="space-y-4">
+        <input type="hidden" id="fc-edit-id" />
+        <div>
+          <label for="fc-edit-title" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+            Título do Cartão
+          </label>
+          <input
+            type="text"
+            id="fc-edit-title"
+            maxlength="40"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-gold)]"
+          />
+        </div>
+        <div>
+          <label for="fc-edit-body" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1">
+            Mensagem Especial
+          </label>
+          <textarea
+            id="fc-edit-body"
+            rows="4"
+            maxlength="260"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-gold)]"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" id="fc-reset-original" class="btn-soft-outline px-4 py-2.5 rounded-xl text-xs">
+            Restaurar Original
+          </button>
+          <div class="flex gap-2">
+            <button type="button" id="fc-cancel-modal" class="btn-soft-outline px-4 py-2.5 rounded-xl text-xs">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary-gold px-5 py-2.5 rounded-xl text-xs">
+              Salvar Cartão
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: LIGHTBOX DA GALERIA DE PÁSCOA
+       ======================================================================== -->
+  <div
+    id="gallery-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+  >
+    <div class="glass-panel bg-[var(--bg-card-solid)] rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-[var(--border-strong)] relative">
+      <div class="flex items-center justify-between mb-4">
+        <span id="lightbox-tag" class="text-xs uppercase tracking-[0.2em] text-[var(--accent-gold)] font-semibold">
+          Obra Temática
+        </span>
+        <button type="button" id="close-lightbox-btn" aria-label="Fechar visualização ampliada" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 rounded-xl">
+          ✕
+        </button>
+      </div>
+
+      <div id="lightbox-artwork" class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-[var(--border-subtle)] mb-5 flex items-center justify-center bg-[var(--bg-secondary)]">
+        <!-- SVG ampliado -->
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 id="lightbox-title" class="font-display text-2xl font-bold text-[var(--text-primary)] mb-1"></h3>
+          <p id="lightbox-desc" class="text-sm text-[var(--text-secondary)] leading-relaxed"></p>
+        </div>
+        <button type="button" id="lightbox-speak-btn" class="btn-primary-gold px-4 py-2.5 rounded-xl text-xs shrink-0 flex items-center gap-1.5">
+          <span aria-hidden="true">🔊</span>
+          <span>Ouvir Descrição</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RODAPÉ ACOLHEDOR
+       ======================================================================== -->
+  <footer class="relative z-10 border-t border-[var(--border-subtle)] glass-panel mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center">
+      <p class="font-display text-xl sm:text-2xl font-bold text-[var(--accent-gold)] mb-2">
+        Feliz Páscoa! • Com Amor para Toda a Família
+      </p>
+      <p class="text-xs sm:text-sm text-[var(--text-muted)] max-w-xl mx-auto">
+        Que a luz da renovação, da esperança e da união permaneça viva em nossos corações durante todo o ano.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTEGRAÇÃO OFICIAL DO VLIBRAS (ACESSIBILIDADE DIGITAL EM LIBRAS)
+       ======================================================================== -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    try {
+      if (window.VLibras) {
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+      }
+    } catch (error) {
+      console.warn('VLibras não pôde ser inicializado neste ambiente:', error);
+    }
+  </script>
+
+  <!-- ========================================================================
+       JAVASCRIPT MODULARIZADO, SEGURO E TOTALMENTE FUNCIONAL
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         0. CONSTANTES, SANITIZAÇÃO E NOTIFICAÇÕES TOAST
+         ---------------------------------------------------------------------- */
+      const KEYS = {
+        THEME: 'pascoa_familia_theme_v1',
+        FLASHCARDS: 'pascoa_familia_flashcards_v1',
+        GUESTBOOK: 'pascoa_familia_guestbook_v1',
+        MOTION: 'pascoa_familia_motion_v1',
+        EGGS: 'pascoa_familia_eggs_v1',
+      };
+
+      function escapeHTML(value) {
+        if (typeof value !== 'string') return '';
+        return value
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function notify(message, type = 'info') {
+        const region = document.getElementById('toast-region');
+        if (!region) return;
+
+        const toast = document.createElement('div');
+        const borderTone = type === 'error' ? 'border-rose-400' : 'border-[var(--accent-gold)]';
+        toast.className = `pointer-events-auto glass-panel bg-[var(--bg-card-solid)] ${borderTone} border px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm text-[var(--text-primary)] flex items-center justify-between gap-3 transition-all duration-300`;
+        toast.innerHTML = `
+          <span>${escapeHTML(message)}</span>
+          <button type="button" aria-label="Fechar notificação" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] font-bold">✕</button>
+        `;
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        region.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 4200);
+      }
+
+      /* ----------------------------------------------------------------------
+         1. ALTERNÂNCIA SUAVE ENTRE MODO CLARO (PASTEL) E MODO ESCURO (NOTURNO)
+         ---------------------------------------------------------------------- */
+      const themeSwitchBtn = document.getElementById('theme-switch-btn');
+      const themeBtnText = document.getElementById('theme-btn-text');
+      const iconMoon = document.getElementById('theme-icon-moon');
+      const iconSun = document.getElementById('theme-icon-sun');
+
+      function setTheme(mode) {
+        const resolved = mode === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        localStorage.setItem(KEYS.THEME, resolved);
+
+        if (resolved === 'light') {
+          themeBtnText.textContent = 'Modo Escuro';
+          iconMoon.classList.remove('hidden');
+          iconSun.classList.add('hidden');
+        } else {
+          themeBtnText.textContent = 'Modo Claro';
+          iconMoon.classList.add('hidden');
+          iconSun.classList.remove('hidden');
+        }
+      }
+
+      setTheme(localStorage.getItem(KEYS.THEME) || 'light');
+
+      themeSwitchBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        setTheme(current === 'light' ? 'dark' : 'light');
+      });
+
+      /* ----------------------------------------------------------------------
+         2. BOTÃO INICIAR EXPERIÊNCIA & MELODIA SUAVE (WEB AUDIO API)
+         ---------------------------------------------------------------------- */
+      document.getElementById('start-experience-btn').addEventListener('click', () => {
+        const target = document.getElementById('flashcards');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+        spawnCelebrationBurst();
+      });
+
+      // Sintetizador suave de harpa/caixa de música (sem arquivos externos)
+      let audioCtx = null;
+      let chimeInterval = null;
+      let isChimePlaying = false;
+      const ambientChimeBtn = document.getElementById('ambient-chime-btn');
+      const chimeLabel = document.getElementById('chime-label');
+
+      function playGentleNote(freq) {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 2.3);
+        } catch {
+          // Ignora bloqueios de áudio se houver
+        }
+      }
+
+      ambientChimeBtn.addEventListener('click', () => {
+        if (isChimePlaying) {
+          clearInterval(chimeInterval);
+          isChimePlaying = false;
+          ambientChimeBtn.setAttribute('aria-pressed', 'false');
+          ambientChimeBtn.classList.remove('is-active');
+          chimeLabel.textContent = 'Melodia Suave';
+        } else {
+          // Escala pentatônica maior acolhedora (Dó, Ré, Mi, Sol, Lá)
+          const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          let step = 0;
+          playGentleNote(notes[0]);
+          chimeInterval = setInterval(() => {
+            step = (step + 1) % notes.length;
+            playGentleNote(notes[step]);
+          }, 1400);
+          isChimePlaying = true;
+          ambientChimeBtn.setAttribute('aria-pressed', 'true');
+          ambientChimeBtn.classList.add('is-active');
+          chimeLabel.textContent = 'Pausar Melodia';
+          notify('Melodia ambiente suave ativada.');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         3. CANVAS DE PARTÍCULAS BRILHANTES, BORBOLETAS, PÉTALAS E CORAÇÕES
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('easter-canvas');
+      const ctx = canvas.getContext('2d');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let motionEnabled = localStorage.getItem(KEYS.MOTION) !== null
+        ? localStorage.getItem(KEYS.MOTION) === 'true'
+        : !prefersReducedMotion;
+
+      let cw = (canvas.width = window.innerWidth);
+      let ch = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        cw = canvas.width = window.innerWidth;
+        ch = canvas.height = window.innerHeight;
+      });
+
+      // Partículas luminosas e pétalas
+      const sparkles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.4 - 0.12,
+        phase: Math.random() * Math.PI * 2,
+      }));
+
+      // Pequenos corações flutuando
+      const floatingHearts = Array.from({ length: 10 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        size: Math.random() * 6 + 6,
+        vy: -(Math.random() * 0.45 + 0.2),
+        sway: Math.random() * 2,
+        phase: Math.random() * Math.PI * 2,
+        color: ['#F4C2C2', '#DCD0FF', '#C9A24B'][Math.floor(Math.random() * 3)],
+      }));
+
+      // Borboletas delicadas
+      const butterflies = Array.from({ length: 6 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch * 0.75,
+        vx: (Math.random() * 0.7 + 0.35) * (Math.random() < 0.5 ? 1 : -1),
+        vy: (Math.random() - 0.5) * 0.35,
+        wingPhase: Math.random() * Math.PI * 2,
+        size: Math.random() * 4 + 7,
+        color: ['#DCD0FF', '#F4C2C2', '#CAE9F5', '#E5C158'][Math.floor(Math.random() * 4)],
+      }));
+
+      function drawHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawButterfly(b) {
+        const wingFlap = Math.abs(Math.sin(b.wingPhase)) * 0.85 + 0.15;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(Math.atan2(b.vy, b.vx) * 0.25);
+        ctx.globalAlpha = 0.72;
+        ctx.fillStyle = b.color;
+
+        // Asa esquerda
+        ctx.beginPath();
+        ctx.ellipse(-b.size * 0.45 * wingFlap, -b.size * 0.2, b.size * 0.65 * wingFlap, b.size * 0.45, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Asa direita
+        ctx.beginPath();
+        ctx.ellipse(b.size * 0.45 * wingFlap, -b.size * 0.2, b.size * 0.65 * wingFlap, b.size * 0.45, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Corpinho
+        ctx.fillStyle = '#C9A24B';
+        ctx.fillRect(-0.8, -b.size * 0.45, 1.6, b.size * 0.9);
+        ctx.restore();
+      }
+
+      function spawnCelebrationBurst() {
+        for (let i = 0; i < 14; i++) {
+          floatingHearts.push({
+            x: cw * (0.25 + Math.random() * 0.5),
+            y: ch * 0.65,
+            size: Math.random() * 7 + 7,
+            vy: -(Math.random() * 1.3 + 0.7),
+            sway: 1.5,
+            phase: Math.random() * 6,
+            color: ['#F4C2C2', '#DCD0FF', '#C9A24B', '#C7E9D6'][i % 4],
+          });
+        }
+        if (floatingHearts.length > 32) {
+          floatingHearts.splice(0, floatingHearts.length - 32);
+        }
+      }
+
+      function renderCanvas(time) {
+        ctx.clearRect(0, 0, cw, ch);
+
+        if (motionEnabled) {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+          // Partículas luminosas / estrelas
+          sparkles.forEach((s) => {
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.y < -10) s.y = ch + 10;
+            if (s.x < -10) s.x = cw + 10;
+            if (s.x > cw + 10) s.x = -10;
+
+            const alpha = 0.25 + Math.abs(Math.sin(time * 0.0018 + s.phase)) * 0.55;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark
+              ? `rgba(229, 193, 88, ${alpha})`
+              : `rgba(201, 162, 75, ${alpha * 0.75})`;
+            ctx.fill();
+          });
+
+          // Corações flutuando
+          floatingHearts.forEach((h) => {
+            h.y += h.vy;
+            h.x += Math.sin(time * 0.002 + h.phase) * 0.35;
+            if (h.y < -20) {
+              h.y = ch + 20;
+              h.x = Math.random() * cw;
+            }
+            drawHeart(h.x, h.y, h.size, h.color, isDark ? 0.42 : 0.55);
+          });
+
+          // Borboletas
+          butterflies.forEach((b) => {
+            b.x += b.vx;
+            b.y += b.vy + Math.sin(time * 0.003 + b.wingPhase) * 0.35;
+            b.wingPhase += 0.16;
+
+            if (b.x > cw + 30) b.x = -30;
+            if (b.x < -30) b.x = cw + 30;
+            if (b.y < 30) b.vy = Math.abs(b.vy);
+            if (b.y > ch - 40) b.vy = -Math.abs(b.vy);
+
+            drawButterfly(b);
+          });
+        }
+
+        requestAnimationFrame(renderCanvas);
+      }
+
+      requestAnimationFrame(renderCanvas);
+
+      const toggleMotionBtn = document.getElementById('toggle-motion-btn');
+      const motionLabel = document.getElementById('motion-label');
+
+      function updateMotionButton() {
+        toggleMotionBtn.setAttribute('aria-pressed', String(motionEnabled));
+        motionLabel.textContent = motionEnabled ? 'Animações' : 'Pausado';
+      }
+      updateMotionButton();
+
+      toggleMotionBtn.addEventListener('click', () => {
+        motionEnabled = !motionEnabled;
+        localStorage.setItem(KEYS.MOTION, String(motionEnabled));
+        updateMotionButton();
+      });
+
+      /* ----------------------------------------------------------------------
+         4. MINI CAÇA AOS OVINHOS DECORADOS ESCONDIDOS
+         ---------------------------------------------------------------------- */
+      let foundEggsSet = new Set(JSON.parse(localStorage.getItem(KEYS.EGGS) || '[]'));
+      const eggsFoundCountEl = document.getElementById('eggs-found-count');
+
+      function updateEggsUI() {
+        if (eggsFoundCountEl) {
+          eggsFoundCountEl.textContent = String(foundEggsSet.size);
+        }
+        document.querySelectorAll('.hidden-egg-btn').forEach((btn) => {
+          const id = btn.dataset.eggId;
+          if (foundEggsSet.has(id)) {
+            btn.classList.add('found');
+          }
+        });
+      }
+      updateEggsUI();
+
+      document.querySelectorAll('.hidden-egg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.eggId;
+          const secret = btn.dataset.eggSecret;
+          foundEggsSet.add(id);
+          localStorage.setItem(KEYS.EGGS, JSON.stringify([...foundEggsSet]));
+          updateEggsUI();
+          spawnCelebrationBurst();
+          notify(secret);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. FLASHCARDS INTERATIVOS 3D (7 TEMAS + PERSONALIZAÇÃO + TTS)
+         ---------------------------------------------------------------------- */
+      const DEFAULT_EASTER_CARDS = [
+        {
+          id: 'fc-amor',
+          theme: 'Amor',
+          accent: 'var(--pastel-rose)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><path d="M32 54C32 54 10 39.5 10 23.5C10 16.5 15.5 11 22.2 11C26.4 11 30.1 13.2 32 16.5C33.9 13.2 37.6 11 41.8 11C48.5 11 54 16.5 54 23.5C54 39.5 32 54 32 54Z" fill="#F4C2C2" stroke="#C9A24B" stroke-width="2"/></svg>`,
+          title: 'Amor que Acolhe',
+          message: 'Que o amor verdadeiro seja a essência de cada gesto, abraço e palavra trocada dentro da nossa família nesta Páscoa e em todos os dias do ano.',
+        },
+        {
+          id: 'fc-esperanca',
+          theme: 'Esperança',
+          accent: 'var(--pastel-baby-blue)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><circle cx="32" cy="34" r="14" fill="#CAE9F5" stroke="#C9A24B" stroke-width="2"/><path d="M32 10V16M32 52V56M10 34H16M48 34H54M17 19L21 23M43 45L47 49M47 19L43 23M21 45L17 49" stroke="#C9A24B" stroke-width="2" stroke-linecap="round"/></svg>`,
+          title: 'Luz de Esperança',
+          message: 'A Páscoa nos lembra que depois de toda noite sempre nasce uma manhã radiante. Que a esperança ilumine nossos passos e renove nossa fé.',
+        },
+        {
+          id: 'fc-renovacao',
+          theme: 'Renovação',
+          accent: 'var(--pastel-mint)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><path d="M32 52V24" stroke="#C9A24B" stroke-width="2.2" stroke-linecap="round"/><path d="M32 34C22 34 16 26 18 18C26 18 32 24 32 34Z" fill="#C7E9D6" stroke="#C9A24B" stroke-width="1.8"/><path d="M32 28C42 28 48 20 46 12C38 12 32 18 32 28Z" fill="#C7E9D6" stroke="#C9A24B" stroke-width="1.8"/></svg>`,
+          title: 'Tempo de Florescer',
+          message: 'Que este ciclo traga paz ao coração, leveza aos pensamentos e a coragem serena para deixarmos florescer o melhor que existe em nós.',
+        },
+        {
+          id: 'fc-uniao',
+          theme: 'União Familiar',
+          accent: 'var(--pastel-lilac)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><ellipse cx="24" cy="34" rx="11" ry="15" fill="#DCD0FF" stroke="#C9A24B" stroke-width="1.8"/><ellipse cx="40" cy="34" rx="11" ry="15" fill="#F4C2C2" stroke="#C9A24B" stroke-width="1.8"/></svg>`,
+          title: 'Laços Sagrados',
+          message: 'Nenhuma distância diminui o carinho que nos une. Estar em família é o porto seguro onde encontramos força, conselho e alegria genuína.',
+        },
+        {
+          id: 'fc-gratidao',
+          theme: 'Gratidão',
+          accent: 'var(--pastel-champagne)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><path d="M32 12L37.5 23.5L50 25.2L41 34L43.2 46.5L32 40.5L20.8 46.5L23 34L14 25.2L26.5 23.5L32 12Z" fill="#F7EFE5" stroke="#C9A24B" stroke-width="2"/></svg>`,
+          title: 'Coração Agradecido',
+          message: 'Agradecemos pela saúde, pela mesa compartilhada e pela bênção de termos pessoas tão especiais caminhando ao nosso lado.',
+        },
+        {
+          id: 'fc-amizade',
+          theme: 'Amizade',
+          accent: 'var(--pastel-baby-blue)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><circle cx="24" cy="26" r="8" fill="#CAE9F5" stroke="#C9A24B" stroke-width="1.8"/><circle cx="40" cy="26" r="8" fill="#DCD0FF" stroke="#C9A24B" stroke-width="1.8"/><path d="M14 48C14 41 19 37 24 37C29 37 32 40 32 40C32 40 35 37 40 37C45 37 50 41 50 48" stroke="#C9A24B" stroke-width="2" stroke-linecap="round"/></svg>`,
+          title: 'Afeto Sincero',
+          message: 'Os amigos são a família que o coração escolhe. Que nossa amizade siga doce, leal e cheia de momentos memoráveis nesta Páscoa.',
+        },
+        {
+          id: 'fc-felicidade',
+          theme: 'Felicidade',
+          accent: 'var(--pastel-rose)',
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><ellipse cx="32" cy="34" rx="15" ry="20" fill="#F4C2C2" stroke="#C9A24B" stroke-width="2"/><path d="M18 32C23 36 27 28 32 32C37 36 41 28 46 32" stroke="#C9A24B" stroke-width="2" stroke-linecap="round"/></svg>`,
+          title: 'Doce Alegria',
+          message: 'Que não faltem motivos para sorrir, celebrar as pequenas conquistas e saborear cada instante com leveza e entusiasmo.',
+        },
+      ];
+
+      function getFlashcardsData() {
+        try {
+          const saved = localStorage.getItem(KEYS.FLASHCARDS);
+          if (!saved) return structuredClone(DEFAULT_EASTER_CARDS);
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed) || parsed.length !== DEFAULT_EASTER_CARDS.length) {
+            return structuredClone(DEFAULT_EASTER_CARDS);
+          }
+          // Preserva os SVGs originais
+          return parsed.map((item, i) => ({
+            ...DEFAULT_EASTER_CARDS[i],
+            title: item.title || DEFAULT_EASTER_CARDS[i].title,
+            message: item.message || DEFAULT_EASTER_CARDS[i].message,
+          }));
+        } catch {
+          return structuredClone(DEFAULT_EASTER_CARDS);
+        }
+      }
+
+      let flashcards = getFlashcardsData();
+
+      function persistFlashcards() {
+        const serializable = flashcards.map(({ id, title, message }) => ({ id, title, message }));
+        localStorage.setItem(KEYS.FLASHCARDS, JSON.stringify(serializable));
+      }
+
+      const flashcardsGrid = document.getElementById('easter-flashcards-grid');
+
+      function renderEasterFlashcards() {
+        flashcardsGrid.innerHTML = '';
+
+        flashcards.forEach((card) => {
+          const shell = document.createElement('div');
+          shell.className = 'flip-card-shell reveal-item is-visible';
+
+          shell.innerHTML = `
+            <div class="flip-card-inner" role="button" tabindex="0" aria-label="Cartão de Páscoa ${escapeHTML(card.title)}. Toque ou pressione Enter para virar.">
+              <!-- FRENTE -->
+              <div class="flip-card-face flip-card-front p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold bg-[var(--bg-secondary)] text-[var(--accent-gold)] border border-[var(--border-subtle)]">
+                    ${escapeHTML(card.theme)}
+                  </span>
+                  <span class="text-xs text-[var(--accent-gold)]" aria-hidden="true">✦</span>
+                </div>
+
+                <div class="my-auto text-center py-3">
+                  <div class="w-20 h-20 mx-auto mb-4 rounded-3xl flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-secondary)] shadow-inner">
+                    ${card.svg}
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-[var(--text-primary)] mb-1.5">
+                    ${escapeHTML(card.title)}
+                  </h3>
+                  <p class="text-xs text-[var(--text-muted)]">
+                    Toque para revelar a mensagem
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+                  <span class="text-[var(--accent-gold)] font-medium">Virar cartão ↻</span>
+                  <button
+                    type="button"
+                    data-fc-edit="${escapeHTML(card.id)}"
+                    class="fc-edit-btn px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors"
+                  >
+                    ✎ Personalizar
+                  </button>
+                </div>
+              </div>
+
+              <!-- VERSO -->
+              <div class="flip-card-face flip-card-back p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs uppercase tracking-[0.18em] text-[var(--accent-gold)] font-semibold">
+                    ${escapeHTML(card.theme)}
+                  </span>
+                  <button
+                    type="button"
+                    class="fc-speak-btn px-2.5 py-1 rounded-lg border border-[var(--border-strong)] text-xs text-[var(--text-primary)] hover:bg-amber-500/15"
+                    title="Ouvir mensagem deste cartão"
+                  >
+                    🔊 Ouvir
+                  </button>
+                </div>
+
+                <p class="font-serif italic text-base leading-relaxed text-[var(--text-primary)] my-auto">
+                  “${escapeHTML(card.message)}”
+                </p>
+
+                <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                  <span>↺ Voltar frente</span>
+                  <button
+                    type="button"
+                    data-fc-edit="${escapeHTML(card.id)}"
+                    class="fc-edit-btn text-[var(--accent-gold)] hover:underline"
+                  >
+                    Editar texto
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const inner = shell.querySelector('.flip-card-inner');
+
+          inner.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            shell.classList.toggle('is-flipped');
+          });
+
+          inner.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              shell.classList.toggle('is-flipped');
+            }
+          });
+
+          shell.querySelectorAll('.fc-edit-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openFlashcardModal(card.id);
+            });
+          });
+
+          shell.querySelector('.fc-speak-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakSingleBlock(shell, `${card.title}. ${card.message}`);
+          });
+
+          flashcardsGrid.appendChild(shell);
+        });
+      }
+
+      // Modal de Personalização de Flashcard
+      const fcModal = document.getElementById('flashcard-modal');
+      const fcEditId = document.getElementById('fc-edit-id');
+      const fcEditTitle = document.getElementById('fc-edit-title');
+      const fcEditBody = document.getElementById('fc-edit-body');
+
+      function openFlashcardModal(id) {
+        const card = flashcards.find((c) => c.id === id);
+        if (!card) return;
+        fcEditId.value = card.id;
+        fcEditTitle.value = card.title;
+        fcEditBody.value = card.message;
+        fcModal.classList.remove('hidden');
+        fcModal.classList.add('flex');
+        fcEditTitle.focus();
+      }
+
+      function closeFlashcardModal() {
+        fcModal.classList.add('hidden');
+        fcModal.classList.remove('flex');
+      }
+
+      document.getElementById('close-fc-modal').addEventListener('click', closeFlashcardModal);
+      document.getElementById('fc-cancel-modal').addEventListener('click', closeFlashcardModal);
+
+      document.getElementById('flashcard-edit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = fcEditId.value;
+        const title = fcEditTitle.value.trim();
+        const message = fcEditBody.value.trim();
+        if (!title || !message) {
+          notify('Por favor, preencha o título e a mensagem.', 'error');
+          return;
+        }
+        const idx = flashcards.findIndex((c) => c.id === id);
+        if (idx !== -1) {
+          flashcards[idx].title = title;
+          flashcards[idx].message = message;
+          persistFlashcards();
+          renderEasterFlashcards();
+          notify('Cartão de Páscoa personalizado com sucesso!');
+        }
+        closeFlashcardModal();
+      });
+
+      document.getElementById('fc-reset-original').addEventListener('click', () => {
+        const id = fcEditId.value;
+        const orig = DEFAULT_EASTER_CARDS.find((c) => c.id === id);
+        const idx = flashcards.findIndex((c) => c.id === id);
+        if (orig && idx !== -1) {
+          flashcards[idx] = structuredClone(orig);
+          persistFlashcards();
+          renderEasterFlashcards();
+          notify('Cartão restaurado para a mensagem original.');
+        }
+        closeFlashcardModal();
+      });
+
+      renderEasterFlashcards();
+
+      /* ----------------------------------------------------------------------
+         6. MENSAGENS ESPECIAIS DE PÁSCOA (FAMÍLIA, PAIS, MÃES, AVÓS, IRMÃOS, AMIGOS, PESSOAS ESPECIAIS)
+         ---------------------------------------------------------------------- */
+      const SPECIAL_MESSAGES = [
+        {
+          id: 'msg-familia',
+          recipient: 'Família',
+          badge: 'Para Nossa Família',
+          icon: '🏡',
+          title: 'Nosso Maior Tesouro',
+          text: 'Feliz Páscoa para a nossa amada família! Que a mesa esteja sempre farta de diálogo, o coração repleto de perdão e nossa casa iluminada pela paz e pela união que nos torna mais fortes a cada dia.',
+        },
+        {
+          id: 'msg-pais',
+          recipient: 'Pais',
+          badge: 'Para os Pais',
+          icon: '🌿',
+          title: 'Exemplo de Força e Guia',
+          text: 'Queridos pais, nesta Páscoa celebramos a vida e todo o amor que vocês semearam em nosso caminho. Que Deus retribua cada cuidado com saúde abundante, serenidade e muitas alegrias.',
+        },
+        {
+          id: 'msg-maes',
+          recipient: 'Mães',
+          badge: 'Para as Mães',
+          icon: '🌷',
+          title: 'Ternura que Tudo Renova',
+          text: 'Para as mães da nossa família, que transformam simples gestos em abrigo e carinho infinito: Feliz Páscoa! Que seu coração transborde de paz, doçura e reconhecimento por tudo o que você é.',
+        },
+        {
+          id: 'msg-avos',
+          recipient: 'Avós',
+          badge: 'Para os Avós',
+          icon: '🕊️',
+          title: 'Sabedoria e Raízes de Amor',
+          text: 'Queridos avós, vocês são a memória viva e a ternura que abençoa todas as gerações da nossa família. Desejamos uma Páscoa serena, cheia de saúde, abraços apertados e sorrisos.',
+        },
+        {
+          id: 'msg-irmaos',
+          recipient: 'Irmãos',
+          badge: 'Para os Irmãos',
+          icon: '✨',
+          title: 'Cumplicidade para Toda a Vida',
+          text: 'Feliz Páscoa, meus irmãos! Que a amizade que dividimos desde a infância continue sendo fonte de risadas, apoio mútuo e sonhos realizados em cada nova etapa da vida.',
+        },
+        {
+          id: 'msg-amigos',
+          recipient: 'Amigos',
+          badge: 'Para os Amigos',
+          icon: '🦋',
+          title: 'Presença que Ilumina',
+          text: 'Aos amigos queridos que caminham conosco e tornam nossos dias mais leves: Feliz Páscoa! Que a esperança e as boas surpresas acompanhem cada projeto e encontro nosso.',
+        },
+        {
+          id: 'msg-especiais',
+          recipient: 'Pessoas Especiais',
+          badge: 'Para Pessoas Especiais',
+          icon: '💛',
+          title: 'Gratidão por Você Existir',
+          text: 'Existem pessoas que chegam e tornam o mundo um lugar mais bonito e acolhedor. Nesta Páscoa, desejo que toda a luz e doçura que você espalha retornem multiplicadas para a sua vida.',
+        },
+      ];
+
+      const specialMessagesGrid = document.getElementById('special-messages-grid');
+      let currentRecipientFilter = 'todos';
+
+      function renderSpecialMessages(filter = 'todos') {
+        specialMessagesGrid.innerHTML = '';
+        const list = filter === 'todos'
+          ? SPECIAL_MESSAGES
+          : SPECIAL_MESSAGES.filter((m) => m.recipient === filter);
+
+        list.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'easter-card rounded-3xl p-7 flex flex-col justify-between gap-4 reveal-item is-visible';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-secondary)] text-[var(--accent-gold)] border border-[var(--border-subtle)]">
+                  <span aria-hidden="true">${item.icon}</span>
+                  <span>${escapeHTML(item.badge)}</span>
+                </span>
+                <button
+                  type="button"
+                  class="speak-special-btn btn-soft-outline px-3 py-1.5 rounded-xl text-xs flex items-center gap-1"
+                  title="Ouvir mensagem para ${escapeHTML(item.recipient)}"
+                >
+                  <span aria-hidden="true">🔊</span>
+                  <span>Ouvir</span>
+                </button>
+              </div>
+
+              <h3 class="font-display text-2xl font-bold text-[var(--text-primary)] mb-3">
+                ${escapeHTML(item.title)}
+              </h3>
+
+              <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                “${escapeHTML(item.text)}”
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span>Feliz Páscoa • ${escapeHTML(item.recipient)}</span>
+              <span class="text-[var(--accent-gold)]">✦</span>
+            </div>
+          `;
+
+          card.querySelector('.speak-special-btn').addEventListener('click', () => {
+            speakSingleBlock(card, `${item.badge}. ${item.title}. ${item.text}`);
+          });
+
+          specialMessagesGrid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.recipient-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.recipient-filter-btn').forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          currentRecipientFilter = btn.dataset.filter;
+          renderSpecialMessages(currentRecipientFilter);
+        });
+      });
+
+      renderSpecialMessages();
+
+      /* ----------------------------------------------------------------------
+         7. GALERIA ESPECIAL DE PÁSCOA (OBRAS VETORIAIS + LIGHTBOX)
+         ---------------------------------------------------------------------- */
+      const GALLERY_WORKS = [
+        {
+          id: 'gal-1',
+          tag: 'Tradição & Arte',
+          title: 'Ovos Imperiais Florais',
+          description: 'Ovos de Páscoa ornamentados com arabescos dourados, pétalas de rosa pastel e detalhes perolados que simbolizam a vida que renasce.',
+          svg: `<svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="220" fill="#F7EFE5"/>
+            <circle cx="160" cy="110" r="95" fill="#DCD0FF" opacity="0.4"/>
+            <g transform="translate(88, 34)">
+              <ellipse cx="42" cy="76" rx="38" ry="56" fill="#F4C2C2" stroke="#C9A24B" stroke-width="2.5"/>
+              <path d="M6 72 Q24 58 42 72 T78 72" fill="none" stroke="#C9A24B" stroke-width="2.5"/>
+              <path d="M8 90 Q25 104 42 90 T76 90" fill="none" stroke="#C9A24B" stroke-width="2.5"/>
+              <circle cx="42" cy="46" r="5" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            </g>
+            <g transform="translate(152, 48)">
+              <ellipse cx="38" cy="68" rx="34" ry="48" fill="#C7E9D6" stroke="#C9A24B" stroke-width="2.5"/>
+              <path d="M18 68 L38 48 L58 68 L38 88 Z" fill="none" stroke="#C9A24B" stroke-width="2.2"/>
+              <circle cx="38" cy="68" r="4" fill="#C9A24B"/>
+            </g>
+          </svg>`,
+        },
+        {
+          id: 'gal-2',
+          tag: 'Primavera & Ternura',
+          title: 'Coelhinho no Jardim Encantado',
+          description: 'Um pequeno guardião da primavera cercado por flores em tons de lilás e verde-menta, anunciando dias de paz e renovação.',
+          svg: `<svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="220" fill="#CAE9F5" opacity="0.55"/>
+            <ellipse cx="160" cy="195" rx="135" ry="26" fill="#C7E9D6"/>
+            <ellipse cx="145" cy="62" rx="11" ry="34" transform="rotate(-10 145 62)" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            <ellipse cx="175" cy="62" rx="11" ry="34" transform="rotate(10 175 62)" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            <circle cx="160" cy="108" r="28" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            <ellipse cx="160" cy="156" rx="34" ry="36" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            <circle cx="151" cy="104" r="2.8" fill="#3B2F2F"/>
+            <circle cx="169" cy="104" r="2.8" fill="#3B2F2F"/>
+            <circle cx="160" cy="111" r="2.5" fill="#F4C2C2"/>
+            <circle cx="95" cy="175" r="9" fill="#DCD0FF" stroke="#C9A24B" stroke-width="1.5"/>
+            <circle cx="225" cy="175" r="9" fill="#F4C2C2" stroke="#C9A24B" stroke-width="1.5"/>
+          </svg>`,
+        },
+        {
+          id: 'gal-3',
+          tag: 'Doçura Artesanal',
+          title: 'Cesta de Chocolates & Laços',
+          description: 'Cesta trançada em tons de champagne recheada com trufas, ovos de chocolate fino e fitas acetinadas para compartilhar em família.',
+          svg: `<svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="220" fill="#FDFBF7"/>
+            <path d="M95 112 C95 45 225 45 225 112" fill="none" stroke="#C9A24B" stroke-width="4"/>
+            <ellipse cx="130" cy="110" rx="20" ry="26" fill="#6E473B" stroke="#C9A24B" stroke-width="2"/>
+            <ellipse cx="162" cy="106" rx="22" ry="28" fill="#DCD0FF" stroke="#C9A24B" stroke-width="2"/>
+            <ellipse cx="192" cy="112" rx="19" ry="25" fill="#8C5A4A" stroke="#C9A24B" stroke-width="2"/>
+            <path d="M84 114 H236 L216 178 H104 Z" fill="#E6CFA8" stroke="#C9A24B" stroke-width="2.5"/>
+            <line x1="94" y1="136" x2="226" y2="136" stroke="#C9A24B" stroke-width="1.8"/>
+            <line x1="100" y1="158" x2="220" y2="158" stroke="#C9A24B" stroke-width="1.8"/>
+          </svg>`,
+        },
+        {
+          id: 'gal-4',
+          tag: 'Renovação',
+          title: 'Guirlanda de Flores & Luz',
+          description: 'Composição botânica com folhas de oliveira, flores rosadas e pontos dourados celebrando a harmonia e a esperança.',
+          svg: `<svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="220" fill="#F7EFE5"/>
+            <circle cx="160" cy="110" r="68" fill="none" stroke="#94CEB0" stroke-width="12" opacity="0.65"/>
+            <circle cx="160" cy="110" r="68" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="6 6"/>
+            <circle cx="160" cy="42" r="11" fill="#F4C2C2" stroke="#C9A24B" stroke-width="1.8"/>
+            <circle cx="228" cy="110" r="11" fill="#DCD0FF" stroke="#C9A24B" stroke-width="1.8"/>
+            <circle cx="160" cy="178" r="11" fill="#CAE9F5" stroke="#C9A24B" stroke-width="1.8"/>
+            <circle cx="92" cy="110" r="11" fill="#F4C2C2" stroke="#C9A24B" stroke-width="1.8"/>
+          </svg>`,
+        },
+        {
+          id: 'gal-5',
+          tag: 'União',
+          title: 'Mesa Posta de Celebração',
+          description: 'O encontro ao redor da mesa onde histórias são lembradas, gratidão é compartilhada e laços são fortalecidos.',
+          svg: `<svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="220" fill="#DCD0FF" opacity="0.35"/>
+            <rect x="45" y="145" width="230" height="14" rx="7" fill="#C9A24B"/>
+            <circle cx="110" cy="122" r="20" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            <circle cx="210" cy="122" r="20" fill="#FFFDF9" stroke="#C9A24B" stroke-width="2"/>
+            <ellipse cx="160" cy="115" rx="18" ry="26" fill="#F4C2C2" stroke="#C9A24B" stroke-width="2"/>
+            <path d="M160 65 L164 77 L176 77 L166 84 L170 96 L160 89 L150 96 L154 84 L144 77 L156 77 Z" fill="#C9A24B"/>
+          </svg>`,
+        },
+        {
+          id: 'gal-6',
+          tag: 'Esperança',
+          title: 'Alvorecer Dourado',
+          description: 'Raios suaves de luz iluminando um novo horizonte de bênçãos, serenidade e recomeços para toda a família.',
+          svg: `<svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="220" fill="#1A1333"/>
+            <circle cx="160" cy="130" r="56" fill="#E5C158" opacity="0.22"/>
+            <circle cx="160" cy="130" r="34" fill="#E5C158" opacity="0.85"/>
+            <path d="M30 165 Q160 125 290 165 L290 220 L30 220 Z" fill="#2A2338"/>
+            <circle cx="85" cy="52" r="2.2" fill="#F7E29C"/>
+            <circle cx="235" cy="48" r="2.5" fill="#F7E29C"/>
+            <circle cx="195" cy="34" r="1.8" fill="#F7E29C"/>
+          </svg>`,
+        },
+      ];
+
+      const galleryGrid = document.getElementById('easter-gallery-grid');
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lightboxTag = document.getElementById('lightbox-tag');
+      const lightboxArtwork = document.getElementById('lightbox-artwork');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxDesc = document.getElementById('lightbox-desc');
+      const lightboxSpeakBtn = document.getElementById('lightbox-speak-btn');
+      let currentLightboxWork = null;
+
+      GALLERY_WORKS.forEach((work) => {
+        const figure = document.createElement('figure');
+        figure.className = 'easter-card rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer reveal-item';
+        figure.setAttribute('tabindex', '0');
+        figure.setAttribute('role', 'button');
+        figure.setAttribute('aria-label', `Ampliar obra: ${work.title}`);
+
+        figure.innerHTML = `
+          <div class="h-52 w-full overflow-hidden border-b border-[var(--border-subtle)] transition-transform duration-500 group-hover:scale-[1.03]">
+            ${work.svg}
+          </div>
+          <figcaption class="p-6 flex flex-col justify-between flex-1">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[var(--accent-gold)] font-semibold">
+                ${escapeHTML(work.tag)}
+              </span>
+              <h3 class="font-display text-xl font-bold text-[var(--text-primary)] mt-1 mb-2">
+                ${escapeHTML(work.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                ${escapeHTML(work.description)}
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--accent-gold)] font-medium">
+              <span>Ampliar ilustração</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </figcaption>
+        `;
+
+        const openWork = () => {
+          currentLightboxWork = work;
+          lightboxTag.textContent = work.tag;
+          lightboxArtwork.innerHTML = work.svg;
+          lightboxTitle.textContent = work.title;
+          lightboxDesc.textContent = work.description;
+          lightbox.classList.remove('hidden');
+          lightbox.classList.add('flex');
+        };
+
+        figure.addEventListener('click', openWork);
+        figure.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openWork();
+          }
+        });
+
+        galleryGrid.appendChild(figure);
+      });
+
+      document.getElementById('close-lightbox-btn').addEventListener('click', () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        }
+      });
+
+      lightboxSpeakBtn.addEventListener('click', () => {
+        if (currentLightboxWork) {
+          speakSingleBlock(lightboxArtwork, `${currentLightboxWork.title}. ${currentLightboxWork.description}`);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SISTEMA DE LEITURA POR VOZ (TEXT-TO-SPEECH pt-BR)
+         ---------------------------------------------------------------------- */
+      const speech = window.speechSynthesis;
+      let voicesList = [];
+      let selectedGender = 'female';
+      let queueActive = false;
+      let speechQueue = [];
+      let queuePos = 0;
+
+      const btnVoiceFemale = document.getElementById('btn-voice-female');
+      const btnVoiceMale = document.getElementById('btn-voice-male');
+      const btnTtsReadAll = document.getElementById('btn-tts-read-all');
+      const btnTtsPause = document.getElementById('btn-tts-pause');
+      const btnTtsResume = document.getElementById('btn-tts-resume');
+      const btnTtsStop = document.getElementById('btn-tts-stop');
+      const ttsFeedback = document.getElementById('tts-feedback');
+
+      function refreshVoices() {
+        if (!speech) return;
+        voicesList = speech.getVoices();
+      }
+      refreshVoices();
+      if (speech && typeof speech.onvoiceschanged !== 'undefined') {
+        speech.onvoiceschanged = refreshVoices;
+      }
+
+      function pickPtBrVoice(gender) {
+        if (!voicesList.length) refreshVoices();
+        const ptVoices = voicesList.filter((v) => v.lang && v.lang.toLowerCase().includes('pt'));
+        const pool = ptVoices.length ? ptVoices : voicesList;
+        if (!pool.length) return null;
+
+        const femaleHints = ['maria', 'francisca', 'luciana', 'vitoria', 'vitória', 'camila', 'fernanda', 'female', 'feminina', 'google português'];
+        const maleHints = ['daniel', 'antonio', 'antônio', 'ricardo', 'tiago', 'thiago', 'felipe', 'male', 'masculina'];
+        const hints = gender === 'female' ? femaleHints : maleHints;
+
+        const brMatch = pool.find(
+          (v) => v.lang.toLowerCase().includes('pt-br') && hints.some((h) => v.name.toLowerCase().includes(h))
+        );
+        if (brMatch) return brMatch;
+
+        const ptMatch = pool.find((v) => hints.some((h) => v.name.toLowerCase().includes(h)));
+        if (ptMatch) return ptMatch;
+
+        const brOnly = pool.filter((v) => v.lang.toLowerCase().includes('pt-br'));
+        if (brOnly.length > 1) {
+          return gender === 'female' ? brOnly[0] : brOnly[1];
+        }
+        return brOnly[0] || pool[0];
+      }
+
+      function clearTTSHighlights() {
+        document.querySelectorAll('.tts-active-card').forEach((el) => el.classList.remove('tts-active-card'));
+      }
+
+      function setTTSControls(mode) {
+        // mode: 'idle' | 'playing' | 'paused'
+        btnTtsReadAll.disabled = mode !== 'idle';
+        btnTtsPause.disabled = mode !== 'playing';
+        btnTtsResume.disabled = mode !== 'paused';
+        btnTtsStop.disabled = mode === 'idle';
+      }
+
+      function stopAllSpeech() {
+        queueActive = false;
+        speechQueue = [];
+        queuePos = 0;
+        clearTTSHighlights();
+        if (speech) speech.cancel();
+        setTTSControls('idle');
+        ttsFeedback.textContent = 'Reprodução encerrada. Escolha a voz e clique em “Ler Todos os Textos” quando desejar.';
+      }
+
+      function speakTextBlock(text, highlightEl, onDone) {
+        if (!speech) {
+          notify('Seu navegador não possui suporte para síntese de voz.', 'error');
+          return;
+        }
+        clearTTSHighlights();
+        if (highlightEl) {
+          highlightEl.classList.add('tts-active-card');
+          highlightEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'pt-BR';
+        const chosen = pickPtBrVoice(selectedGender);
+        if (chosen) utter.voice = chosen;
+
+        utter.rate = 0.98;
+        utter.pitch = selectedGender === 'female' ? 1.07 : 0.91;
+
+        utter.onstart = () => setTTSControls('playing');
+        utter.onend = () => {
+          clearTTSHighlights();
+          if (onDone) onDone();
+        };
+        utter.onerror = (ev) => {
+          if (ev.error !== 'interrupted' && ev.error !== 'canceled') {
+            notify('Não foi possível reproduzir o áudio neste navegador.', 'error');
+          }
+          stopAllSpeech();
+        };
+
+        speech.speak(utter);
+      }
+
+      function speakSingleBlock(element, text) {
+        stopAllSpeech();
+        ttsFeedback.textContent = `Ouvindo agora (${selectedGender === 'female' ? 'Voz Feminina' : 'Voz Masculina'})...`;
+        speakTextBlock(text, element, () => {
+          setTTSControls('idle');
+          ttsFeedback.textContent = 'Leitura concluída.';
+        });
+      }
+
+      function buildReadingPlaylist() {
+        const items = [];
+        // 1. Saudação inicial
+        items.push({
+          el: document.getElementById('inicio'),
+          text: 'Feliz Páscoa! Um tempo de luz, doçura e recomeços abençoados. Que esta Páscoa floresça dentro do nosso lar com abraços sinceros, gratidão pela vida e a certeza de que o amor que compartilhamos transforma cada dia em um milagre.',
+          label: 'Boas-vindas de Páscoa',
+        });
+
+        // 2. Flashcards
+        flashcards.forEach((c, idx) => {
+          items.push({
+            el: flashcardsGrid.children[idx],
+            text: `Cartão ${c.theme}: ${c.title}. ${c.message}`,
+            label: `Cartão: ${c.title}`,
+          });
+        });
+
+        // 3. Mensagens Especiais
+        SPECIAL_MESSAGES.forEach((m) => {
+          items.push({
+            el: document.getElementById('mensagens-especiais'),
+            text: `${m.badge}: ${m.title}. ${m.text}`,
+            label: m.badge,
+          });
+        });
+
+        return items;
+      }
+
+      function playNextQueueItem() {
+        if (!queueActive || queuePos >= speechQueue.length) {
+          stopAllSpeech();
+          ttsFeedback.textContent = 'Todas as mensagens de Páscoa foram lidas com carinho.';
+          return;
+        }
+        const current = speechQueue[queuePos];
+        ttsFeedback.textContent = `Lendo (${queuePos + 1}/${speechQueue.length}): ${current.label}`;
+
+        if (current.el && current.el.classList.contains('flip-card-shell')) {
+          current.el.classList.add('is-flipped');
+        }
+
+        speakTextBlock(current.text, current.el, () => {
+          queuePos++;
+          playNextQueueItem();
+        });
+      }
+
+      btnVoiceFemale.addEventListener('click', () => {
+        selectedGender = 'female';
+        btnVoiceFemale.classList.add('is-active');
+        btnVoiceFemale.setAttribute('aria-pressed', 'true');
+        btnVoiceMale.classList.remove('is-active');
+        btnVoiceMale.setAttribute('aria-pressed', 'false');
+        notify('Voz feminina selecionada.');
+      });
+
+      btnVoiceMale.addEventListener('click', () => {
+        selectedGender = 'male';
+        btnVoiceMale.classList.add('is-active');
+        btnVoiceMale.setAttribute('aria-pressed', 'true');
+        btnVoiceFemale.classList.remove('is-active');
+        btnVoiceFemale.setAttribute('aria-pressed', 'false');
+        notify('Voz masculina selecionada.');
+      });
+
+      btnTtsReadAll.addEventListener('click', () => {
+        stopAllSpeech();
+        speechQueue = buildReadingPlaylist();
+        queueActive = true;
+        queuePos = 0;
+        playNextQueueItem();
+      });
+
+      btnTtsPause.addEventListener('click', () => {
+        if (speech && speech.speaking && !speech.paused) {
+          speech.pause();
+          setTTSControls('paused');
+          ttsFeedback.textContent = 'Leitura pausada.';
+        }
+      });
+
+      btnTtsResume.addEventListener('click', () => {
+        if (speech && speech.paused) {
+          speech.resume();
+          setTTSControls('playing');
+          ttsFeedback.textContent = 'Continuando leitura...';
+        }
+      });
+
+      btnTtsStop.addEventListener('click', stopAllSpeech);
+
+      /* ----------------------------------------------------------------------
+         9. "MINHA MENSAGEM DE PÁSCOA PARA VOCÊ" (CRUD PERSISTENTE)
+         ---------------------------------------------------------------------- */
+      const INITIAL_GUESTBOOK = [
+        {
+          id: 'gb-welcome-1',
+          author: 'Com carinho para toda a Família',
+          recipient: 'Para todos vocês',
+          text: 'Que a alegria desta Páscoa renove nossas forças, adoce nossos dias e mantenha nossa família sempre unida pelo amor e pela gratidão. Feliz Páscoa!',
+          createdAt: new Date().toISOString(),
+        },
+      ];
+
+      function loadGuestbook() {
+        try {
+          const raw = localStorage.getItem(KEYS.GUESTBOOK);
+          if (!raw) return structuredClone(INITIAL_GUESTBOOK);
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : structuredClone(INITIAL_GUESTBOOK);
+        } catch {
+          return structuredClone(INITIAL_GUESTBOOK);
+        }
+      }
+
+      let guestbookEntries = loadGuestbook();
+
+      function saveGuestbook() {
+        localStorage.setItem(KEYS.GUESTBOOK, JSON.stringify(guestbookEntries));
+      }
+
+      const guestbookForm = document.getElementById('easter-guestbook-form');
+      const editMsgIdInput = document.getElementById('edit-msg-id');
+      const senderNameInput = document.getElementById('sender-name');
+      const recipientLabelInput = document.getElementById('recipient-label');
+      const easterMsgBodyInput = document.getElementById('easter-msg-body');
+      const msgCharCount = document.getElementById('msg-char-count');
+      const guestbookFormTitle = document.getElementById('guestbook-form-title');
+      const guestbookSubmitText = document.getElementById('guestbook-submit-text');
+      const guestbookCancelEdit = document.getElementById('guestbook-cancel-edit');
+      const publishedGrid = document.getElementById('published-messages-grid');
+      const publishedCount = document.getElementById('published-count');
+
+      easterMsgBodyInput.addEventListener('input', () => {
+        msgCharCount.textContent = `${easterMsgBodyInput.value.length} / 500`;
+      });
+
+      function resetGuestbookForm() {
+        editMsgIdInput.value = '';
+        guestbookForm.reset();
+        msgCharCount.textContent = '0 / 500';
+        guestbookFormTitle.textContent = 'Escrever Mensagem';
+        guestbookSubmitText.textContent = 'Publicar Mensagem';
+        guestbookCancelEdit.classList.add('hidden');
+      }
+
+      guestbookCancelEdit.addEventListener('click', resetGuestbookForm);
+
+      function formatEntryDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+        } catch {
+          return 'Agora';
+        }
+      }
+
+      function renderGuestbook() {
+        publishedCount.textContent = String(guestbookEntries.length);
+        publishedGrid.innerHTML = '';
+
+        if (!guestbookEntries.length) {
+          publishedGrid.innerHTML = `
+            <div class="col-span-full easter-card rounded-3xl p-8 text-center text-[var(--text-muted)]">
+              Nenhuma mensagem publicada ainda. Escreva a primeira mensagem de Páscoa ao lado!
+            </div>
+          `;
+          return;
+        }
+
+        guestbookEntries.forEach((entry) => {
+          const card = document.createElement('article');
+          card.className = 'easter-card rounded-3xl p-6 flex flex-col justify-between gap-4';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <h4 class="font-display text-lg font-bold text-[var(--text-primary)] leading-snug">
+                    ${escapeHTML(entry.author)}
+                  </h4>
+                  ${
+                    entry.recipient
+                      ? `<span class="text-xs text-[var(--accent-gold)] font-medium">Para: ${escapeHTML(entry.recipient)}</span>`
+                      : ''
+                  }
+                </div>
+                <button
+                  type="button"
+                  class="gb-speak-btn btn-soft-outline px-2.5 py-1 rounded-lg text-xs shrink-0"
+                  title="Ouvir esta mensagem"
+                >
+                  🔊
+                </button>
+              </div>
+
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+                “${escapeHTML(entry.text)}”
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+              <span>${escapeHTML(formatEntryDate(entry.createdAt))}</span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="gb-edit-btn px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="gb-delete-btn px-2.5 py-1 rounded-lg border border-rose-400/40 hover:border-rose-400 text-rose-500 dark:text-rose-300 hover:bg-rose-500/10 transition-colors"
+                >
+                  Excluir
+                </button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.gb-speak-btn').addEventListener('click', () => {
+            speakSingleBlock(card, `Mensagem de ${entry.author}. ${entry.text}`);
+          });
+
+          card.querySelector('.gb-edit-btn').addEventListener('click', () => {
+            editMsgIdInput.value = entry.id;
+            senderNameInput.value = entry.author;
+            recipientLabelInput.value = entry.recipient || '';
+            easterMsgBodyInput.value = entry.text;
+            msgCharCount.textContent = `${entry.text.length} / 500`;
+            guestbookFormTitle.textContent = 'Editar Mensagem';
+            guestbookSubmitText.textContent = 'Salvar Alterações';
+            guestbookCancelEdit.classList.remove('hidden');
+            senderNameInput.focus();
+            guestbookForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+
+          const delBtn = card.querySelector('.gb-delete-btn');
+          delBtn.addEventListener('click', () => {
+            if (delBtn.dataset.confirm === 'true') {
+              guestbookEntries = guestbookEntries.filter((item) => item.id !== entry.id);
+              saveGuestbook();
+              renderGuestbook();
+              if (editMsgIdInput.value === entry.id) resetGuestbookForm();
+              notify('Mensagem excluída.');
+            } else {
+              delBtn.dataset.confirm = 'true';
+              delBtn.textContent = 'Confirmar?';
+              delBtn.classList.add('bg-rose-500/20', 'font-semibold');
+              setTimeout(() => {
+                if (document.body.contains(delBtn)) {
+                  delBtn.dataset.confirm = 'false';
+                  delBtn.textContent = 'Excluir';
+                  delBtn.classList.remove('bg-rose-500/20', 'font-semibold');
+                }
+              }, 3500);
+            }
+          });
+
+          publishedGrid.appendChild(card);
+        });
+      }
+
+      guestbookForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = senderNameInput.value.trim();
+        const recipient = recipientLabelInput.value.trim();
+        const text = easterMsgBodyInput.value.trim();
+
+        if (!author || !text) {
+          notify('Por favor, informe seu nome e escreva sua mensagem de Páscoa.', 'error');
+          return;
+        }
+
+        const editingId = editMsgIdInput.value;
+
+        if (editingId) {
+          const idx = guestbookEntries.findIndex((m) => m.id === editingId);
+          if (idx !== -1) {
+            guestbookEntries[idx] = {
+              ...guestbookEntries[idx],
+              author,
+              recipient,
+              text,
+            };
+            notify('Mensagem atualizada com sucesso!');
+          }
+        } else {
+          guestbookEntries.unshift({
+            id: `gb-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            author,
+            recipient,
+            text,
+            createdAt: new Date().toISOString(),
+          });
+          notify('Sua mensagem de Páscoa foi publicada!');
+          spawnCelebrationBurst();
+        }
+
+        saveGuestbook();
+        renderGuestbook();
+        resetGuestbookForm();
+      });
+
+      // Exportar / Importar JSON
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(guestbookEntries, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'mensagens-pascoa-familia.json';
+        link.click();
+        URL.revokeObjectURL(url);
+        notify('Arquivo de mensagens exportado!');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!Array.isArray(data)) throw new Error('Formato inválido');
+            const sanitized = data
+              .filter((item) => item && typeof item.author === 'string' && typeof item.text === 'string')
+              .map((item) => ({
+                id: String(item.id || `imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`),
+                author: item.author.slice(0, 60),
+                recipient: typeof item.recipient === 'string' ? item.recipient.slice(0, 60) : '',
+                text: item.text.slice(0, 500),
+                createdAt: item.createdAt || new Date().toISOString(),
+              }));
+            const ids = new Set(guestbookEntries.map((x) => x.id));
+            guestbookEntries = [...sanitized.filter((x) => !ids.has(x.id)), ...guestbookEntries];
+            saveGuestbook();
+            renderGuestbook();
+            notify(`${sanitized.length} mensagem(ns) importada(s)!`);
+          } catch {
+            notify('Arquivo JSON inválido.', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderGuestbook();
+
+      /* ----------------------------------------------------------------------
+         10. ANIMAÇÕES DE ENTRADA AO ROLAR (INTERSECTION OBSERVER)
+         ---------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+    });
+  </script>
+</body>
+</html>
